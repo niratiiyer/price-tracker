@@ -108,3 +108,6 @@ checked_at,coin_id,symbol,kind,price,detail
 2026-12-06T19:19:06+00:00,dogecoin,DOGE,move,0.04907367,5.19%
 2026-12-07T11:38:59+00:00,ethereum,ETH,move,1479.97,3.14%
 2026-12-07T11:38:59+00:00,ripple,XRP,move,0.801198,4.58%
+2026-12-08T02:07:33+00:00,ethereum,ETH,move,1431.04,-3.31%
+2026-12-08T02:07:33+00:00,solana,SOL,move,59.18,-4.66%
+2026-12-08T02:07:33+00:00,dogecoin,DOGE,move,0.04818286,-3.62%
