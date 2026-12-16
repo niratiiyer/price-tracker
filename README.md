@@ -10,7 +10,10 @@ alert to `data/alerts.csv` when:
 
 Alerts show up on the dashboard. They can also be posted to Discord (see below).
 
-`dashboard.py` is a Streamlit app that shows current prices, a chart per coin, the largest moves, and past alerts.
+There are two dashboards that show the same thing (current prices, a chart per coin, the largest moves, and past alerts):
+
+- `web/` is a Next.js + TypeScript site, meant to be deployed on Vercel.
+- `dashboard.py` is the original Streamlit version.
 
 ## Notes
 
@@ -35,6 +38,25 @@ pytest
 
 Set `DISCORD_WEBHOOK_URL` to post alerts to Discord, and `MOVE_THRESHOLD_PCT` to change the 3%. In Actions these are a
 repo secret and a repo variable.
+
+## Web dashboard (`web/`)
+
+The site doesn't have its own database. It reads `watchlist.csv`, `data/prices.csv` and `data/alerts.csv` straight
+from this repo's `main` branch on GitHub, so each hourly check shows up on the site without a redeploy. The fetched
+data is cached and refreshed at most every 10 minutes.
+
+```bash
+cd web
+npm install
+npm run dev       # http://localhost:3000
+npm test          # parsing and dashboard logic
+npm run build
+```
+
+Set `DATA_BASE_URL` to read the CSVs from somewhere else, e.g. a fork.
+
+To deploy on Vercel: import the repo, set **Root Directory** to `web`, and deploy. `web/vercel.json` skips a build
+when a commit doesn't touch `web/`, so the hourly price commits don't trigger a redeploy every hour.
 
 ## Watchlist
 

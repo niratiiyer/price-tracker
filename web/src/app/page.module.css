@@ -1,0 +1,135 @@
+.main {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 32px 20px 48px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.main h1 {
+  font-size: 28px;
+}
+
+.main h2 {
+  font-size: 17px;
+  margin-bottom: 12px;
+}
+
+.caption,
+.muted {
+  color: var(--muted);
+}
+
+.caption {
+  max-width: 70ch;
+}
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 16px;
+  min-width: 0;
+}
+
+.metrics {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+}
+
+.metric {
+  composes: card;
+  font-size: 13px;
+}
+
+.metricValue {
+  font-size: 24px;
+  font-weight: 600;
+  margin-top: 2px;
+}
+
+.columns {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.scroll {
+  overflow-x: auto;
+}
+
+.main table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+
+.main th,
+.main td {
+  text-align: left;
+  padding: 8px 10px;
+  border-bottom: 1px solid var(--border);
+  white-space: nowrap;
+}
+
+.main th {
+  font-weight: 500;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.main tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.main th.num,
+.main td.num {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.up {
+  color: var(--up);
+}
+
+.down {
+  color: var(--down);
+}
+
+.badge {
+  font-size: 12px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+}
+
+.below {
+  color: var(--down);
+  border-color: currentColor;
+}
+
+.above {
+  color: var(--up);
+  border-color: currentColor;
+}
+
+.within {
+  color: var(--muted);
+}
+
+.footer {
+  font-size: 13px;
+  color: var(--muted);
+}
+
+@media (max-width: 900px) {
+  .metrics {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .columns {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
