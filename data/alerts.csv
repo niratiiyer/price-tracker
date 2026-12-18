@@ -128,3 +128,4 @@ checked_at,coin_id,symbol,kind,price,detail
 2026-12-17T18:29:22+00:00,ethereum,ETH,move,1485.38,3.16%
 2026-12-17T18:29:22+00:00,dogecoin,DOGE,move,0.047481,3.13%
 2026-12-18T02:23:39+00:00,solana,SOL,move,55.55,-3.09%
+2026-12-18T16:17:14+00:00,ethereum,ETH,move,1486.19,3.82%
